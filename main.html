@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="show">
+        <img src="" alt="">
+    </div>
+    <div class="input">
+        <input type="file">
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</body>
+</html>
+
+<script>
+    const input = document.querySelector('input')
+    const show = document.querySelector('.show img')
+    if (localStorage.getItem('skin')) {
+        show.src = localStorage.getItem('skin')
+    }
+    input.addEventListener('change', (e) => {
+        const file = e.target.files[0]
+        const formData = new FormData()
+        formData.append('file', file)
+        axios(
+            {
+                url: 'http://localhost/api/pic',
+                method: 'post',
+                data: formData
+            }
+        ).then(res => {
+            show.src = res.data.path
+            localStorage.setItem('skin', res.data.path)
+        })
+
+        
+    })
+
+    
+</script>
